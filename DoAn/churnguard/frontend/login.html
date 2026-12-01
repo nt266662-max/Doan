@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng nhập · ChurnGuard AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5fbf6;font-family:'Hanken Grotesk',sans-serif;color:#171d1a}
+.card{width:min(400px,92vw);background:#fff;border:1px solid #e2e6e3;border-radius:8px;padding:32px}
+h1{font-family:Newsreader,serif;font-weight:500;font-size:28px;color:#1b3b2b;margin:0 0 4px}p.s{margin:0 0 20px;color:#727973;font-size:14px}
+.tabs{display:flex;border-bottom:1px solid #e2e6e3;margin-bottom:16px}.tabs button{flex:1;background:none;border:0;padding:10px;cursor:pointer;color:#727973;font:600 14px inherit;border-bottom:2px solid transparent}
+.tabs button.on{color:#1b3b2b;border-color:#0d8253}label{display:block;font-size:12px;color:#5a6560;margin:12px 0 4px}
+input{width:100%;height:40px;padding:0 12px;border:1px solid #d1d8d3;border-radius:4px;font:inherit}input:focus{outline:0;border-color:#1b3b2b}
+.go{width:100%;height:42px;margin-top:20px;background:#1b3b2b;color:#fff;border:0;border-radius:4px;font:600 14px inherit;cursor:pointer}.go:hover{background:#132b1f}
+#err{color:#9e2a2b;font-size:13px;min-height:18px;margin-top:10px}.hint{font-size:12px;color:#727973;margin-top:12px;text-align:center}.reg{display:none}
+</style></head><body><div class="card">
+<h1>ChurnGuard AI</h1><p class="s">Hệ thống dự đoán rủi ro rời bỏ khách hàng</p>
+<div class="tabs"><button id="t-in" class="on">Đăng nhập</button><button id="t-up">Đăng ký</button></div>
+<form id="f"><div class="reg"><label>Họ và tên</label><input id="name" autocomplete="name"></div>
+<label>Tên đăng nhập</label><input id="u" autocomplete="username" required>
+<label>Mật khẩu</label><input id="p" type="password" autocomplete="current-password" required>
+<button class="go" id="go">Đăng nhập</button><div id="err"></div></form>
+<div class="hint">Tài khoản mặc định: admin / admin123</div></div>
+<script>
+let up=false;const $=i=>document.getElementById(i);
+function mode(x){up=x;$("t-in").className=x?"":"on";$("t-up").className=x?"on":"";document.querySelector(".reg").style.display=x?"block":"none";$("go").textContent=x?"Tạo tài khoản":"Đăng nhập";$("err").textContent=""}
+$("t-in").onclick=()=>mode(false);$("t-up").onclick=()=>mode(true);
+$("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="";
+ const r=await fetch(up?"/api/register":"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:$("u").value,password:$("p").value,full_name:$("name").value})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok){$("err").textContent=d.detail||"Có lỗi xảy ra";return}
+ localStorage.setItem("cg_token",d.token);localStorage.setItem("cg_user",JSON.stringify(d.user));location.replace("index.html")};
+if(localStorage.getItem("cg_token"))fetch("/api/me",{headers:{Authorization:"Bearer "+localStorage.getItem("cg_token")}}).then(r=>r.ok&&location.replace("index.html"));
+</script></body></html>

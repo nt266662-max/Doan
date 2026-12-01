@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f2; }
+    ::-webkit-scrollbar-thumb { background: #cbd5cb; border-radius: 9999px; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "forest": {
+              DEFAULT: "#1b3b2b",
+              50: "#f2f7f4",
+              100: "#e1ede6",
+              200: "#c4dbcf",
+              300: "#99c1af",
+              400: "#69a18a",
+              500: "#45836c",
+              600: "#326855",
+              700: "#275344",
+              800: "#1b3b2b",
+              900: "#12271d",
+              950: "#091710",
+            },
+            "emerald": {
+              DEFAULT: "#166534",
+              light: "#22c55e",
+              soft: "#e8f7ee",
+              border: "#bbf0cb",
+            },
+            "sage": {
+              50: "#f6f8f6",
+              100: "#ebefe9",
+              200: "#d9e2d6",
+              300: "#b8c9b4",
+              400: "#92a98c",
+              500: "#6f8869",
+            },
+            "surface-bg": "#f8faf8",
+            "surface-card": "#ffffff",
+            "border-subtle": "#e3ebe4",
+            "border-elegant": "#d4ded6",
+            "charcoal": "#1a241f",
+            "charcoal-muted": "#56635c",
+            "accent-gold": "#966f33",
+            "error-subtle": "#fdf2f2",
+            "error-text": "#b91c1c",
+            "error-border": "#fecaca"
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            serif: ["'Newsreader'", "serif"],
+            mono: ["'JetBrains Mono'", "monospace"]
+          },
+          boxShadow: {
+            'elegant': '0 1px 3px 0 rgba(27, 59, 43, 0.04), 0 1px 2px -1px rgba(27, 59, 43, 0.04)',
+            'elegant-md': '0 4px 16px -2px rgba(27, 59, 43, 0.06), 0 2px 6px -2px rgba(27, 59, 43, 0.04)',
+            'sidebar': '1px 0 0 0 rgba(27, 59, 43, 0.08), 4px 0 24px 0 rgba(27, 59, 43, 0.02)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f8faf8] font-sans text-charcoal min-h-screen antialiased selection:bg-emerald-100 selection:text-forest-900">
+<!-- Elegant Forest Green Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-forest-900 text-slate-100 border-r border-forest-800/80 z-50 flex flex-col justify-between shadow-sidebar">
+<div class="flex flex-col">
+<!-- Brand Header -->
+<div class="h-16 px-5 border-b border-forest-800/80 flex items-center justify-between bg-forest-950/40">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shadow-inner">
+<span class="material-symbols-outlined text-[20px]">shield_with_heart</span>
+</div>
+<div class="flex flex-col">
+<span class="font-serif font-medium text-[17px] tracking-normal text-white leading-none">ChurnGuard AI</span>
+<span class="font-mono text-[10.5px] text-emerald-300/80 uppercase tracking-wider mt-1">Enterprise ML</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-forest-800 border border-emerald-500/25 text-emerald-300 font-mono text-[10.5px] font-medium">v2.4</span>
+</div>
+<!-- Section Title -->
+<div class="px-5 pt-5 pb-2">
+<span class="font-mono text-[11px] uppercase tracking-widest text-emerald-200/50 font-semibold">Hệ thống phân tích</span>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-emerald-600/20 text-white border-l-[3px] border-emerald-400 font-medium shadow-sm transition-all duration-150" href="dashboard.html">
+<span class="material-symbols-outlined text-[20px] text-emerald-300">dashboard</span>
+<span class="text-[13.5px]">Tổng Quan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/70 hover:bg-forest-800/60 hover:text-white transition-all duration-150" href="single.html">
+<span class="material-symbols-outlined text-[20px] text-emerald-300/60">psychology</span>
+<span class="text-[13.5px]">Dự Đoán Đơn Lẻ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/70 hover:bg-forest-800/60 hover:text-white transition-all duration-150" href="batch.html">
+<span class="material-symbols-outlined text-[20px] text-emerald-300/60">cloud_upload</span>
+<span class="text-[13.5px]">Dự Đoán Hàng Loạt</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/70 hover:bg-forest-800/60 hover:text-white transition-all duration-150" href="customers.html">
+<span class="material-symbols-outlined text-[20px] text-emerald-300/60">group</span>
+<span class="text-[13.5px]">Quản Lý Khách Hàng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/70 hover:bg-forest-800/60 hover:text-white transition-all duration-150" href="mlops.html">
+<span class="material-symbols-outlined text-[20px] text-emerald-300/60">memory</span>
+<span class="text-[13.5px]">Đánh Giá &amp; Model ML</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/70 hover:bg-forest-800/60 hover:text-white transition-all duration-150" href="strategies.html">
+<span class="material-symbols-outlined text-[20px] text-emerald-300/60">verified_user</span>
+<span class="text-[13.5px]">Chiến Lược Giữ Chân</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/70 hover:bg-forest-800/60 hover:text-white transition-all duration-150" href="settings.html">
+<span class="material-symbols-outlined text-[20px] text-emerald-300/60">settings</span>
+<span class="text-[13.5px]">Cài Đặt Hệ Thống</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="flex flex-col gap-2 p-3.5 border-t border-forest-800/80 bg-forest-950/60">
+<div class="px-3 py-2 rounded-lg bg-forest-800/50 border border-forest-700/50 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span class="font-mono text-[11.5px] text-emerald-100 font-medium">XGBoost v2.4 Live</span>
+</div>
+<span class="font-mono text-[11px] text-emerald-300/90 font-semibold">42ms</span>
+</div>
+<div class="flex items-center justify-between pt-1 px-1">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-forest-700 border border-emerald-500/30 flex items-center justify-center font-serif text-emerald-200 text-sm font-semibold">
+            AĐ
+          </div>
+<div class="flex flex-col">
+<span class="text-[13px] font-medium text-white truncate max-w-[120px]">Alex Đặng</span>
+<span class="font-mono text-[10.5px] text-emerald-300/60 truncate max-w-[120px]">CRO / Admin</span>
+</div>
+</div>
+<button class="text-emerald-300/60 hover:text-white transition-colors p-1" title="Đăng xuất" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-64">
+<!-- Clean Elegant Top Bar -->
+<header class="fixed top-0 left-64 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-border-subtle z-40 flex items-center justify-between px-8 shadow-sm">
+<div class="flex items-center gap-4 w-full max-w-2xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal-muted text-[18px]">search</span>
+<input class="w-full h-9 pl-10 pr-14 rounded-lg bg-[#f8faf8] border border-border-elegant text-charcoal placeholder:text-charcoal-muted/70 focus:outline-none focus:border-forest-600 focus:bg-white text-[13px] transition-all" placeholder="Tìm kiếm khách hàng theo mã ID, tên công ty, số hợp đồng..." type="text"/>
+<kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-white border border-border-elegant text-charcoal-muted font-mono text-[10.5px] leading-none shadow-xs">⌘K</kbd>
+</div>
+<div class="flex items-center gap-1.5 shrink-0 px-3 py-1.5 rounded-lg bg-[#f4f7f4] border border-border-subtle text-charcoal text-[13px] hover:border-forest-400 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-forest-700">domain</span>
+<span class="font-medium text-forest-900">Viễn thông &amp; Số</span>
+<span class="material-symbols-outlined text-[16px] text-charcoal-muted">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-border-elegant text-charcoal hover:border-forest-600 hover:text-forest-800 text-[12.5px] font-medium transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px] text-forest-700">file_download</span>
+            Export Báo cáo
+          </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 text-[12.5px] font-medium transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+            + Dự đoán mới
+          </button>
+</div>
+<div class="h-4 w-px bg-border-elegant"></div>
+<div class="relative">
+<button class="relative p-2 rounded-lg text-charcoal-muted hover:text-forest-900 hover:bg-[#f2f7f4] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error-text text-white text-[10px] font-mono font-bold px-1 ring-2 ring-white">12</span>
+</button>
+</div>
+<div class="flex items-center gap-2 pl-2 border-l border-border-subtle">
+<div class="w-8 h-8 rounded-full bg-forest-100 border border-forest-300 flex items-center justify-center text-forest-800 text-xs font-semibold">
+            AĐ
+          </div>
+<span class="material-symbols-outlined text-charcoal-muted text-[18px]">keyboard_arrow_down</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="w-full pt-16 bg-[#f8faf8] min-h-screen px-8 py-6">
+<div class="flex flex-col w-full gap-6 pb-12">
+<!-- Top Command & Action Bar -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pt-1">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[11px] font-semibold text-forest-700 uppercase tracking-widest bg-forest-100/70 px-2 py-0.5 rounded border border-forest-200">Enterprise Telemetry</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="font-mono text-[11px] text-charcoal-muted">LIVE_STREAM_ON</span>
+</div>
+<h1 class="font-serif text-[28px] sm:text-[32px] text-forest-950 font-normal tracking-tight mt-1 leading-tight">
+              Tổng Quan Phân Tích Rủi Ro Rời Bỏ Khách Hàng
+            </h1>
+<p class="text-[13.5px] text-charcoal-muted mt-0.5">
+              Hệ thống AI giám sát và cảnh báo sớm churn theo thời gian thực (XGBoost + LightGBM Ensemble)
+            </p>
+</div>
+<!-- Controls -->
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Time Range Segmented Pills -->
+<div class="flex items-center p-1 rounded-lg bg-white border border-border-elegant shadow-elegant">
+<button class="px-3 py-1.5 rounded font-medium text-[12.5px] bg-forest-800 text-white shadow-xs" type="button">30 ngày qua</button>
+<button class="px-3 py-1.5 rounded font-medium text-[12.5px] text-charcoal-muted hover:text-forest-900 transition-colors" type="button">Quý này</button>
+<button class="px-3 py-1.5 rounded font-medium text-[12.5px] text-charcoal-muted hover:text-forest-900 transition-colors" type="button">Năm nay</button>
+<button class="px-3 py-1.5 rounded font-medium text-[12.5px] text-charcoal-muted hover:text-forest-900 transition-colors flex items-center gap-1" type="button">
+<span>Tùy chỉnh</span>
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-border-elegant text-charcoal hover:border-forest-700 hover:text-forest-900 text-[12.5px] font-medium shadow-elegant transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-forest-700">download</span>
+                Xuất Báo Cáo
+              </button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-forest-800 text-white font-medium text-[12.5px] hover:bg-forest-900 shadow-elegant transition-all duration-150 group" id="btn-scan" type="button">
+<span class="material-symbols-outlined text-[16px] group-hover:rotate-180 transition-transform duration-500">sync</span>
+                Chạy Quét Toàn Bộ Mô Hình
+              </button>
+</div>
+</div>
+</div>
+<!-- Row 1: 6 Mission-Critical KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+<!-- KPI 1 -->
+<div class="p-4 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div class="flex items-start justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-charcoal-muted font-medium">Tổng khách hàng</span>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">group</span>
+</div>
+<div class="my-2">
+<div class="font-serif text-[26px] text-forest-950 font-semibold tracking-tight leading-none">14,496</div>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="font-mono text-[11px] text-emerald-700 font-semibold">▲ +3.2%</span>
+<span class="text-[11px] text-charcoal-muted">so với MoM</span>
+</div>
+</div>
+<div class="h-6 w-full pt-1">
+<svg class="w-full h-full text-forest-600" fill="none" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0,20 Q15,18 30,12 T60,10 T85,5 L100,2" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0,20 Q15,18 30,12 T60,10 T85,5 L100,2 L100,25 L0,25 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-4 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div class="flex items-start justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-charcoal-muted font-medium">Tỷ lệ rời bỏ (Churn)</span>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">trending_down</span>
+</div>
+<div class="my-2">
+<div class="font-serif text-[26px] text-forest-950 font-semibold tracking-tight leading-none">4.82%</div>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="font-mono text-[11px] text-emerald-700 font-semibold">▼ -0.65%</span>
+<span class="text-[11px] text-emerald-700 font-medium">(Tín hiệu tốt)</span>
+</div>
+</div>
+<div class="h-6 w-full pt-1">
+<svg class="w-full h-full text-emerald-600" fill="none" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0,5 Q20,6 40,12 T70,18 T90,20 L100,23" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0,5 Q20,6 40,12 T70,18 T90,20 L100,23 L100,25 L0,25 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-4 rounded-xl bg-white border border-error-border/60 shadow-elegant flex flex-col justify-between hover:border-red-300 transition-all bg-gradient-to-b from-white to-red-50/20">
+<div class="flex items-start justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-error-text font-semibold">Nguy cơ cao (&gt;80%)</span>
+<span class="w-2 h-2 rounded-full bg-error-text animate-ping"></span>
+</div>
+<div class="my-2">
+<div class="font-serif text-[26px] text-error-text font-bold tracking-tight leading-none">142 <span class="text-xs font-sans font-normal text-charcoal-muted">KH</span></div>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="font-mono text-[10px] text-error-text bg-red-100/80 px-1.5 py-0.5 rounded font-medium border border-red-200">CẦN CAN THIỆP ≤7D</span>
+</div>
+</div>
+<div class="h-6 w-full pt-1">
+<svg class="w-full h-full text-error-text" fill="none" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0,22 Q25,20 45,15 T75,9 L100,4" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0,22 Q25,20 45,15 T75,9 L100,4 L100,25 L0,25 Z" fill="currentColor" fill-opacity="0.1"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-4 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div class="flex items-start justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-charcoal-muted font-medium">At-Risk MRR</span>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">monetization_on</span>
+</div>
+<div class="my-2">
+<div class="font-serif text-[23px] text-forest-950 font-semibold tracking-tight leading-none">₫286,5M</div>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="font-mono text-[11px] text-accent-gold font-medium">~11.4% Tổng MRR</span>
+</div>
+</div>
+<div class="h-6 w-full pt-1">
+<svg class="w-full h-full text-forest-500" fill="none" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0,18 Q20,15 40,16 T70,8 L100,7" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0,18 Q20,15 40,16 T70,8 L100,7 L100,25 L0,25 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 5 -->
+<div class="p-4 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div class="flex items-start justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-charcoal-muted font-medium">Giữ chân thành công</span>
+<span class="material-symbols-outlined text-emerald-700 text-[18px]">verified</span>
+</div>
+<div class="my-2">
+<div class="font-serif text-[26px] text-emerald-800 font-semibold tracking-tight leading-none">84.6%</div>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="text-[11px] text-charcoal-muted">Retention Campaign</span>
+</div>
+</div>
+<div class="h-6 w-full pt-1">
+<svg class="w-full h-full text-emerald-700" fill="none" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0,18 Q20,16 40,12 T70,7 L100,3" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0,18 Q20,16 40,12 T70,7 L100,3 L100,25 L0,25 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- KPI 6 -->
+<div class="p-4 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div class="flex items-start justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-charcoal-muted font-medium">ROC-AUC Model</span>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">bolt</span>
+</div>
+<div class="my-2">
+<div class="font-serif text-[26px] text-forest-950 font-semibold tracking-tight leading-none">0.946</div>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="font-mono text-[11px] text-forest-700 truncate">Ensemble v2.4</span>
+</div>
+</div>
+<div class="h-6 w-full pt-1 flex items-end">
+<div class="w-full bg-forest-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-forest-800 h-full rounded-full" style="width: 94.6%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Deep Dive Analytics (65% / 35%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Left: 12-Month Churn vs Retention Trend (8 cols = ~66%) -->
+<div class="lg:col-span-8 p-6 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between">
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border-subtle/80">
+<div>
+<h3 class="font-serif text-[19px] text-forest-950 font-semibold tracking-tight">Xu Hướng Tỷ Lệ Rời Bỏ (12 Tháng Gần Nhất)</h3>
+<p class="text-[12.5px] text-charcoal-muted">So sánh tỷ lệ thực tế với ngưỡng Baseline trần &amp; mục tiêu quý</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-1 bg-forest-800 rounded-full"></span>
+<span class="text-[12px] font-medium text-forest-900">Thực tế (4.82%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-0.5 bg-slate-400 stroke-dashed"></span>
+<span class="text-[12px] text-charcoal-muted">Mục tiêu baseline (6.0%)</span>
+</div>
+</div>
+</div>
+<!-- High Precision SVG Trend Chart -->
+<div class="w-full h-72 relative my-3">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 700 240">
+<!-- Grid lines -->
+<line class="text-slate-100" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="680" y1="30" y2="30"></line>
+<line class="text-slate-100" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="680" y1="80" y2="80"></line>
+<line class="text-slate-100" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="680" y1="130" y2="130"></line>
+<line class="text-slate-100" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="680" y1="180" y2="180"></line>
+<line class="text-slate-200" stroke="currentColor" stroke-width="1" x1="40" x2="680" y1="210" y2="210"></line>
+<!-- Axis Labels Y -->
+<text class="text-slate-400 font-mono text-[10px]" fill="currentColor" text-anchor="end" x="32" y="34">8%</text>
+<text class="text-slate-400 font-mono text-[10px]" fill="currentColor" text-anchor="end" x="32" y="84">6%</text>
+<text class="text-slate-400 font-mono text-[10px]" fill="currentColor" text-anchor="end" x="32" y="134">4%</text>
+<text class="text-slate-400 font-mono text-[10px]" fill="currentColor" text-anchor="end" x="32" y="184">2%</text>
+<!-- Baseline Target line (6.0%) -->
+<line class="text-slate-400" stroke="currentColor" stroke-dasharray="5 5" stroke-width="1.5" x1="45" x2="675" y1="80" y2="80"></line>
+<!-- Shaded Area Below Actual -->
+<defs>
+<lineargradient id="churnForestGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#1b3b2b" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#1b3b2b" stop-opacity="0.01"></stop>
+</lineargradient>
+</defs>
+<path d="M50,50 L105,58 L160,65 L215,62 L270,72 L325,82 L380,88 L435,95 L490,108 L545,116 L600,122 L655,133 L655,210 L50,210 Z" fill="url(#churnForestGradient)"></path>
+<!-- Main Actual Churn Trend Line -->
+<path class="text-forest-800" d="M50,50 L105,58 L160,65 L215,62 L270,72 L325,82 L380,88 L435,95 L490,108 L545,116 L600,122 L655,133" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Data Points -->
+<circle cx="50" cy="50" fill="#ffffff" r="4" stroke="#1b3b2b" stroke-width="2.5"></circle>
+<circle cx="215" cy="62" fill="#ffffff" r="4" stroke="#1b3b2b" stroke-width="2.5"></circle>
+<circle cx="380" cy="88" fill="#ffffff" r="4" stroke="#1b3b2b" stroke-width="2.5"></circle>
+<circle cx="545" cy="116" fill="#ffffff" r="4" stroke="#1b3b2b" stroke-width="2.5"></circle>
+<circle class="animate-pulse" cx="655" cy="133" fill="#166534" r="5" stroke="#ffffff" stroke-width="2.5"></circle>
+</svg>
+<!-- X-Axis Months -->
+<div class="flex justify-between px-8 text-charcoal-muted font-mono text-[11px] mt-1">
+<span>T04/23</span>
+<span>T05</span>
+<span>T06</span>
+<span>T07</span>
+<span>T08</span>
+<span>T09</span>
+<span>T10</span>
+<span>T11</span>
+<span>T12</span>
+<span>T01/24</span>
+<span>T02</span>
+<span class="text-forest-800 font-semibold">T03 (Hiện tại)</span>
+</div>
+</div>
+<!-- Quick Insight Footer -->
+<div class="p-3 rounded-lg bg-[#f4f7f4] border border-border-subtle flex items-center justify-between mt-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-forest-700 text-[18px]">insights</span>
+<span class="text-[12.5px] text-charcoal">Mô hình AI dự báo tỷ lệ churn có thể duy trì dưới <strong class="text-forest-900 font-semibold">4.5%</strong> trong Q2/2024 nếu duy trì các chính sách CSKH hiện tại.</span>
+</div>
+<span class="font-mono text-[11px] text-forest-800 bg-white px-2 py-0.5 rounded border border-border-subtle">Độ tin cậy: 98.2%</span>
+</div>
+</div>
+<!-- Right: Risk Segmentation Donut Chart (4 cols = ~34%) -->
+<div class="lg:col-span-4 p-6 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between">
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle/80">
+<div>
+<h3 class="font-serif text-[19px] text-forest-950 font-semibold tracking-tight">Phân Bố Phân Khúc Rủi Ro</h3>
+<p class="text-[12.5px] text-charcoal-muted">Dựa trên xác suất rời bỏ AI chấm điểm</p>
+</div>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">pie_chart</span>
+</div>
+<!-- Custom SVG Donut Chart with Center Metric -->
+<div class="relative flex items-center justify-center my-4">
+<svg class="w-48 h-48 -rotate-90" viewbox="0 0 160 160">
+<!-- Background track -->
+<circle class="text-slate-100" cx="80" cy="80" fill="transparent" r="62" stroke="currentColor" stroke-width="15"></circle>
+<!-- Segment 4: An toan (<30%) - Forest Green -->
+<circle class="text-forest-700" cx="80" cy="80" fill="transparent" r="62" stroke="currentColor" stroke-dasharray="389.5" stroke-dashoffset="12" stroke-linecap="round" stroke-width="15"></circle>
+<!-- Segment 3: Trung binh (30-60%) - Sage / Soft Green -->
+<circle class="text-emerald-500" cx="80" cy="80" fill="transparent" r="62" stroke="currentColor" stroke-dasharray="389.5" stroke-dashoffset="375" stroke-linecap="round" stroke-width="15"></circle>
+<!-- Segment 2: Nguy co cao (60-80%) - Amber/Warm Accent -->
+<circle class="text-amber-500" cx="80" cy="80" fill="transparent" r="62" stroke="currentColor" stroke-dasharray="389.5" stroke-dashoffset="383" stroke-linecap="round" stroke-width="15"></circle>
+<!-- Segment 1: Nguy co rat cao (>80%) - Deep Red -->
+<circle class="text-red-600" cx="80" cy="80" fill="transparent" r="62" stroke="currentColor" stroke-dasharray="389.5" stroke-dashoffset="387" stroke-linecap="round" stroke-width="15"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-serif text-[28px] text-forest-950 font-bold leading-none">14,496</span>
+<span class="font-mono text-[10px] text-charcoal-muted mt-1 uppercase tracking-wider">Tổng Đang Giám Sát</span>
+</div>
+</div>
+<!-- Segment breakdown list -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-[#f8faf8] border border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+<span class="text-[12.5px] text-charcoal">Nguy cơ rất cao (&gt;80%)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-mono text-[12px] text-red-600 font-semibold">89 KH</span>
+<span class="font-mono text-[11px] text-charcoal-muted">0.6%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-[#f8faf8] border border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+<span class="text-[12.5px] text-charcoal">Nguy cơ cao (60 - 80%)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-mono text-[12px] text-amber-700 font-semibold">53 KH</span>
+<span class="font-mono text-[11px] text-charcoal-muted">0.4%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-[#f8faf8] border border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+<span class="text-[12.5px] text-charcoal">Trung bình (30 - 60%)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-mono text-[12px] text-emerald-700 font-semibold">284 KH</span>
+<span class="font-mono text-[11px] text-charcoal-muted">2.0%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-[#f8faf8] border border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-forest-700"></span>
+<span class="text-[12.5px] text-charcoal font-medium">An toàn (&lt;30%)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-mono text-[12px] text-forest-800 font-semibold">14,070 KH</span>
+<span class="font-mono text-[11px] text-charcoal-muted">97.0%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Multivariate Analysis Grid (3 Columns) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Card 1: Churn theo Loại Hợp Đồng -->
+<div class="p-5 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div>
+<div class="flex items-center justify-between pb-2">
+<h4 class="font-serif text-[17px] text-forest-950 font-semibold">Theo Loại Hợp Đồng</h4>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">history_edu</span>
+</div>
+<p class="text-[12px] text-charcoal-muted mb-4">Hợp đồng ngắn hạn biến thiên rủi ro cao gấp 15 lần</p>
+<div class="space-y-3.5">
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">Theo Tháng (Month-to-month)</span>
+<span class="font-mono font-semibold text-red-600">42.7% Churn</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full rounded-full" style="width: 42.7%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">Hợp đồng 1 Năm</span>
+<span class="font-mono font-semibold text-amber-700">11.2% Churn</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full rounded-full" style="width: 11.2%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">Hợp đồng dài hạn 2 Năm</span>
+<span class="font-mono font-semibold text-forest-800">2.8% Churn</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-forest-700 h-full rounded-full" style="width: 2.8%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-5 pt-3 border-t border-border-subtle flex items-center justify-between text-charcoal-muted text-[11.5px]">
+<span class="font-mono">Tác động SHAP: Rank #1</span>
+<span class="text-forest-800 hover:text-emerald-700 font-medium hover:underline cursor-pointer">Chi tiết phân tích →</span>
+</div>
+</div>
+<!-- Card 2: Churn theo Phương Thức Thanh Toán -->
+<div class="p-5 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div>
+<div class="flex items-center justify-between pb-2">
+<h4 class="font-serif text-[17px] text-forest-950 font-semibold">Phương Thức Thanh Toán</h4>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">account_balance_wallet</span>
+</div>
+<p class="text-[12px] text-charcoal-muted mb-4">Electronic Check có tỷ lệ trễ hạn và hủy dịch vụ cao nhất</p>
+<div class="space-y-3.5">
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">Electronic Check</span>
+<span class="font-mono font-semibold text-red-600">33.5% Churn</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full rounded-full" style="width: 33.5%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">Chuyển Khoản Ngân Hàng</span>
+<span class="font-mono font-semibold text-amber-700">15.2% Churn</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full rounded-full" style="width: 15.2%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">Tự động thẻ tín dụng (Auto-CC)</span>
+<span class="font-mono font-semibold text-forest-800">8.9% Churn</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-forest-700 h-full rounded-full" style="width: 8.9%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-5 pt-3 border-t border-border-subtle flex items-center justify-between text-charcoal-muted text-[11.5px]">
+<span class="font-mono">Tác động SHAP: Rank #3</span>
+<span class="text-forest-800 hover:text-emerald-700 font-medium hover:underline cursor-pointer">Đổi khuyến mãi CC →</span>
+</div>
+</div>
+<!-- Card 3: Phân Bố Theo Tenure (Vòng đời) -->
+<div class="p-5 rounded-xl bg-white border border-border-subtle shadow-elegant flex flex-col justify-between hover:border-forest-300 transition-all">
+<div>
+<div class="flex items-center justify-between pb-2">
+<h4 class="font-serif text-[17px] text-forest-950 font-semibold">Vòng Đời Sử Dụng (Tenure)</h4>
+<span class="material-symbols-outlined text-forest-700 text-[18px]">hourglass_top</span>
+</div>
+<p class="text-[12px] text-charcoal-muted mb-4">Giai đoạn Onboarding (tháng 1 - 12) là ranh giới rủi ro chí tử</p>
+<div class="space-y-3.5">
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">1 - 12 Tháng đầu</span>
+<span class="font-mono font-semibold text-red-600">53.0% (Tập trung)</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full rounded-full" style="width: 53.0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">13 - 36 Tháng</span>
+<span class="font-mono font-semibold text-emerald-700">28.4%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full rounded-full" style="width: 28.4%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[12.5px] mb-1.5">
+<span class="text-charcoal">&gt; 36 Tháng (Trung thành)</span>
+<span class="font-mono font-semibold text-forest-800">18.6%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-forest-700 h-full rounded-full" style="width: 18.6%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-5 pt-3 border-t border-border-subtle flex items-center justify-between text-charcoal-muted text-[11.5px]">
+<span class="font-mono">Tác động SHAP: Rank #2</span>
+<span class="text-forest-800 hover:text-emerald-700 font-medium hover:underline cursor-pointer">Chiến dịch Onboarding →</span>
+</div>
+</div>
+</div>
+<!-- Row 4: Top 5 Urgent High-Risk Customers (Executive Action Table) -->
+<div class="rounded-xl bg-white border border-border-subtle shadow-elegant-md overflow-hidden flex flex-col">
+<!-- Header with Counter Badge & Quick Actions -->
+<div class="p-5 sm:p-6 bg-white border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<div>
+<div class="flex items-center gap-2.5">
+<h3 class="font-serif text-[18px] sm:text-[20px] text-forest-950 font-semibold tracking-tight">Top 5 Khách Hàng Nguy Cơ Cao Cần Xử Lý Ngay</h3>
+<span class="px-2 py-0.5 rounded-full bg-red-100 border border-red-200 text-red-700 text-[11px] font-mono font-bold uppercase">SLA &lt; 24 Giờ</span>
+</div>
+<p class="text-[12.5px] text-charcoal-muted mt-0.5">Được phân tích và xếp thứ tự ưu tiên can thiệp theo Giá trị Thiệt hại x Xác suất Churn</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-[#f8faf8] border border-border-elegant text-charcoal hover:border-forest-600 text-[12.5px] font-medium transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px] text-forest-700">filter_list</span> Lọc nâng cao
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 text-[12.5px] font-medium transition-colors flex items-center gap-1.5 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span> Xem tất cả 142 KH
+              </button>
+</div>
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left text-[13px]">
+<thead class="bg-[#f8faf8] text-charcoal-muted border-b border-border-subtle uppercase text-[11px] tracking-wider font-mono">
+<tr>
+<th class="py-3.5 px-5 font-semibold" scope="col">Mã KH / Doanh Nghiệp</th>
+<th class="py-3.5 px-5 font-semibold" scope="col">Gói Cước &amp; Dịch Vụ</th>
+<th class="py-3.5 px-5 font-semibold" scope="col">MRR Hàng Tháng</th>
+<th class="py-3.5 px-5 font-semibold" scope="col">Xác Suất Churn</th>
+<th class="py-3.5 px-5 font-semibold" scope="col">Yếu Tố Chính (Top SHAP Driver)</th>
+<th class="py-3.5 px-5 font-semibold" scope="col">SLA Giữ Chân</th>
+<th class="py-3.5 px-5 text-right font-semibold" scope="col">Hành Động Khẩn</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-[#f5f8f5] transition-colors group">
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-forest-100 border border-forest-200 flex items-center justify-center font-serif font-bold text-forest-800 text-sm">
+                        VN
+                      </div>
+<div class="flex flex-col">
+<span class="text-[13.5px] text-forest-950 font-semibold group-hover:text-forest-800 transition-colors">VinaLogistics Corp</span>
+<span class="font-mono text-[11px] text-charcoal-muted">KH-89211 • Tháng 4/12</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded bg-forest-50 text-forest-900 border border-forest-200 font-mono text-[11.5px]">Enterprise Dedicated Fiber</span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap font-mono font-semibold text-forest-950 text-[13.5px]">
+                    ₫48,500,000
+                  </td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full rounded-full" style="width: 93%;"></div>
+</div>
+<span class="font-mono font-bold text-red-600 text-[12.5px]">93.4%</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-red-500 text-[16px]">signal_disconnected</span>
+<span class="text-[12.5px] text-charcoal truncate max-w-[220px]">5 sự cố SLA chưa giải quyết trong 14 ngày</span>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2 py-1 rounded bg-red-50 border border-red-200 text-red-700 font-mono text-[11px] font-semibold flex items-center gap-1 w-max">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span> 4 Giờ Còn Lại
+                    </span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-forest-800 hover:border-forest-600 transition-colors" title="Xem giải trình AI" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 transition-colors shadow-xs" title="Gọi Giám đốc CSKH" type="button">
+<span class="material-symbols-outlined text-[16px]">phone_in_talk</span>
+</button>
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-emerald-700 hover:border-emerald-600 transition-colors" title="Tặng Voucher Renewal" type="button">
+<span class="material-symbols-outlined text-[16px]">loyalty</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#f5f8f5] transition-colors group">
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-sage-100 border border-sage-200 flex items-center justify-center font-serif font-bold text-forest-800 text-sm">
+                        AP
+                      </div>
+<div class="flex flex-col">
+<span class="text-[13.5px] text-forest-950 font-semibold group-hover:text-forest-800 transition-colors">Asia Pharma Global</span>
+<span class="font-mono text-[11px] text-charcoal-muted">KH-10492 • Month-to-month</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded bg-[#f4f7f4] text-charcoal border border-border-subtle font-mono text-[11.5px]">Cloud SIP Trunking 500</span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap font-mono font-semibold text-forest-950 text-[13.5px]">
+                    ₫36,200,000
+                  </td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full rounded-full" style="width: 88%;"></div>
+</div>
+<span class="font-mono font-bold text-red-600 text-[12.5px]">88.1%</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-amber-600 text-[16px]">trending_down</span>
+<span class="text-[12.5px] text-charcoal truncate max-w-[220px]">Lưu lượng gọi giảm 64% so với tuần trước</span>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2 py-1 rounded bg-red-50 border border-red-200 text-red-700 font-mono text-[11px] font-medium flex items-center gap-1 w-max">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> 12 Giờ Còn Lại
+                    </span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-forest-800 hover:border-forest-600 transition-colors" title="Xem giải trình AI" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 transition-colors shadow-xs" title="Gọi Giám đốc CSKH" type="button">
+<span class="material-symbols-outlined text-[16px]">phone_in_talk</span>
+</button>
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-emerald-700 hover:border-emerald-600 transition-colors" title="Tặng Voucher Renewal" type="button">
+<span class="material-symbols-outlined text-[16px]">loyalty</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#f5f8f5] transition-colors group">
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center font-serif font-bold text-amber-800 text-sm">
+                        SA
+                      </div>
+<div class="flex flex-col">
+<span class="text-[13.5px] text-forest-950 font-semibold group-hover:text-forest-800 transition-colors">Sao Mai Media Network</span>
+<span class="font-mono text-[11px] text-charcoal-muted">KH-44120 • Hết hạn hợp đồng 10 ngày</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded bg-[#f4f7f4] text-charcoal border border-border-subtle font-mono text-[11.5px]">Multi-Cloud Connect 10Gbps</span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap font-mono font-semibold text-forest-950 text-[13.5px]">
+                    ₫31,000,000
+                  </td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full rounded-full" style="width: 84%;"></div>
+</div>
+<span class="font-mono font-bold text-red-600 text-[12.5px]">84.5%</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-charcoal-muted text-[16px]">credit_card_off</span>
+<span class="text-[12.5px] text-charcoal truncate max-w-[220px]">Electronic Check từ chối thanh toán 2 lần</span>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 font-mono text-[11px] font-medium flex items-center gap-1 w-max">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> 18 Giờ Còn Lại
+                    </span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-forest-800 hover:border-forest-600 transition-colors" title="Xem giải trình AI" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 transition-colors shadow-xs" title="Gọi Giám đốc CSKH" type="button">
+<span class="material-symbols-outlined text-[16px]">phone_in_talk</span>
+</button>
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-emerald-700 hover:border-emerald-600 transition-colors" title="Tặng Voucher Renewal" type="button">
+<span class="material-symbols-outlined text-[16px]">loyalty</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#f5f8f5] transition-colors group">
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-forest-100 border border-forest-200 flex items-center justify-center font-serif font-bold text-forest-800 text-sm">
+                        DK
+                      </div>
+<div class="flex flex-col">
+<span class="text-[13.5px] text-forest-950 font-semibold group-hover:text-forest-800 transition-colors">Đại Kim Construction JSC</span>
+<span class="font-mono text-[11px] text-charcoal-muted">KH-77309 • Hợp đồng 1 Năm</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded bg-[#f4f7f4] text-charcoal border border-border-subtle font-mono text-[11.5px]">SD-WAN Pro Hybrid</span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap font-mono font-semibold text-forest-950 text-[13.5px]">
+                    ₫24,800,000
+                  </td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full rounded-full" style="width: 79%;"></div>
+</div>
+<span class="font-mono font-bold text-amber-700 text-[12.5px]">79.2%</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-charcoal-muted text-[16px]">sentiment_very_dissatisfied</span>
+<span class="text-[12.5px] text-charcoal truncate max-w-[220px]">Đánh giá CSAT 1/5 về đội phản ứng nhanh</span>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2 py-1 rounded bg-[#f4f7f4] border border-border-subtle text-charcoal-muted font-mono text-[11px] font-medium flex items-center gap-1 w-max">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> 24 Giờ Còn Lại
+                    </span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-forest-800 hover:border-forest-600 transition-colors" title="Xem giải trình AI" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 transition-colors shadow-xs" title="Gọi Giám đốc CSKH" type="button">
+<span class="material-symbols-outlined text-[16px]">phone_in_talk</span>
+</button>
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-emerald-700 hover:border-emerald-600 transition-colors" title="Tặng Voucher Renewal" type="button">
+<span class="material-symbols-outlined text-[16px]">loyalty</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-[#f5f8f5] transition-colors group">
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center font-serif font-bold text-forest-800 text-sm">
+                        FL
+                      </div>
+<div class="flex flex-col">
+<span class="text-[13.5px] text-forest-950 font-semibold group-hover:text-forest-800 transition-colors">Flex Logistics Solution</span>
+<span class="font-mono text-[11px] text-charcoal-muted">KH-99214 • Tháng 2/12</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded bg-[#f4f7f4] text-charcoal border border-border-subtle font-mono text-[11.5px]">Cybersecurity Edge Shield</span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap font-mono font-semibold text-forest-950 text-[13.5px]">
+                    ₫19,500,000
+                  </td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full rounded-full" style="width: 76%;"></div>
+</div>
+<span class="font-mono font-bold text-amber-700 text-[12.5px]">76.8%</span>
+</div>
+</td>
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-charcoal-muted text-[16px]">price_change</span>
+<span class="text-[12.5px] text-charcoal truncate max-w-[220px]">Khiếu nại bảng giá cước định kỳ tăng</span>
+</div>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap">
+<span class="px-2 py-1 rounded bg-[#f4f7f4] border border-border-subtle text-charcoal-muted font-mono text-[11px] font-medium flex items-center gap-1 w-max">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> 32 Giờ Còn Lại
+                    </span>
+</td>
+<td class="py-3.5 px-5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-forest-800 hover:border-forest-600 transition-colors" title="Xem giải trình AI" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg bg-forest-800 text-white hover:bg-forest-900 transition-colors shadow-xs" title="Gọi Giám đốc CSKH" type="button">
+<span class="material-symbols-outlined text-[16px]">phone_in_talk</span>
+</button>
+<button class="p-1.5 rounded-lg border border-border-subtle bg-white text-charcoal-muted hover:text-emerald-700 hover:border-emerald-600 transition-colors" title="Tặng Voucher Renewal" type="button">
+<span class="material-symbols-outlined text-[16px]">loyalty</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer with Instant Bulk Retention Trigger -->
+<div class="p-4 bg-[#f8faf8] border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-700 text-[18px]">verified_user</span>
+<span class="text-[12.5px] text-forest-950">Đã gửi tự động 18 kịch bản giữ chân (Playbook Tier 1) sáng nay</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[12.5px] font-medium transition-colors shadow-xs" type="button">
+                Gán Kịch Bản Tự Động Toàn Bộ Top 142
+              </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Interactive feedback for model full scan trigger
+        document.getElementById('btn-scan')?.addEventListener('click', function() {
+          const btn = this;
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span> Đang quét 14,496 hồ sơ...';
+          btn.classList.add('opacity-80', 'pointer-events-none');
+          setTimeout(() => {
+            btn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-emerald-300">check_circle</span> Đã cập nhật xong!';
+            setTimeout(() => {
+              btn.innerHTML = originalText;
+              btn.classList.remove('opacity-80', 'pointer-events-none');
+            }, 2000);
+          }, 1500);
+        });
+      </script>
+</main>
+</div>
+<script src="app.js"></script><script src="extra.js"></script></body></html>

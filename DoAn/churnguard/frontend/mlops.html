@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Hanken+Grotesk:ital,wght@0,300..800;1,300..800&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-variant":"#dee4df","on-surface-variant":"#424843","on-error":"#ffffff","surface-container-highest":"#dee4df","secondary-fixed":"#93f7be","error-container":"#ffdad6","surface-container-high":"#e4eae5","inverse-primary":"#abcfb8","surface-container-low":"#eff5f0","inverse-surface":"#2c322f","error":"#ba1a1a","surface-dim":"#d6dbd7","outline":"#727973","on-tertiary-container":"#b59972","on-secondary-container":"#007147","on-primary-container":"#83a590","surface-bright":"#f5fbf6","primary":"#032517","on-primary":"#ffffff","primary-container":"#1b3b2b","surface-tint":"#456553","tertiary-container":"#443113","secondary-fixed-dim":"#76daa3","on-secondary-fixed":"#002111","primary-fixed":"#c7ebd4","on-primary-fixed-variant":"#2d4d3c","tertiary-fixed":"#fedeb2","on-primary-fixed":"#002113","secondary-container":"#90f4bb","on-surface":"#171d1a","surface-container-lowest":"#ffffff","primary-fixed-dim":"#abcfb8","secondary":"#006d44","on-secondary-fixed-variant":"#005232","on-background":"#171d1a","surface":"#f5fbf6","tertiary-fixed-dim":"#e0c298","outline-variant":"#c1c8c2","tertiary":"#2d1c02","on-error-container":"#93000a","on-tertiary-fixed":"#281800","on-secondary":"#ffffff","surface-container":"#eaefea","on-tertiary":"#ffffff","background":"#f5fbf6","on-tertiary-fixed-variant":"#584323","inverse-on-surface":"#ecf2ed"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-lg":"2rem","space-lg":"1.5rem","margin":"2rem","gutter-sm":"1rem","margin-desktop":"3rem","margin-mobile":"1rem","gutter":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2.5rem"},"fontFamily":{"headline-sm":["Newsreader","serif"],"body-sm":["Hanken Grotesk","sans-serif"],"headline-lg-mobile":["Newsreader","serif"],"label-md":["JetBrains Mono","monospace"],"headline-lg":["Newsreader","serif"],"body-lg":["Hanken Grotesk","sans-serif"],"body-md":["Hanken Grotesk","sans-serif"],"title-md":["Hanken Grotesk","sans-serif"],"label-sm":["JetBrains Mono","monospace"],"display-lg-mobile":["Newsreader","serif"],"display-lg":["Newsreader","serif"],"headline-md":["Newsreader","serif"],"title-lg":["Hanken Grotesk","sans-serif"]},"fontSize":{"headline-sm":["1.25rem",{"lineHeight":"1.75rem","fontWeight":"600"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-lg-mobile":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.01em","fontWeight":"500"}],"label-md":["0.8125rem",{"lineHeight":"1.125rem","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.015em","fontWeight":"500"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","fontWeight":"400"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"title-md":["1rem",{"lineHeight":"1.375rem","fontWeight":"600"}],"label-sm":["0.6875rem",{"lineHeight":"0.9375rem","letterSpacing":"0.04em","fontWeight":"500"}],"display-lg-mobile":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.01em","fontWeight":"400"}],"display-lg":["3.5rem",{"lineHeight":"4rem","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-md":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.01em","fontWeight":"500"}],"title-lg":["1.125rem",{"lineHeight":"1.5rem","fontWeight":"600"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-background min-h-screen antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant/60 z-50 flex flex-col justify-between shadow-[2px_0_12px_rgba(3,37,23,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md border-b border-outline-variant/40 flex items-center justify-between bg-surface-bright"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">verified_user</span></div><div class="flex flex-col"><span class="font-headline-sm text-[1.1rem] text-primary tracking-tight leading-none font-bold">ChurnGuard AI</span><span class="font-label-sm text-[11px] text-secondary leading-none mt-1 font-sans">Predictive Engine</span></div></div><span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant/60 text-secondary font-label-sm text-[11px] font-semibold">v2.4</span></div><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-[11px] uppercase tracking-wider text-outline font-semibold">Hệ thống phân tích</span></div><nav class="flex flex-col gap-1 px-space-xs" data-active-classes="bg-surface-container-low text-primary border-l-2 border-primary font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150" data-path="tong-quan" href="dashboard.html"><span class="material-symbols-outlined text-[20px] text-outline">dashboard</span><span class="font-body-md text-[14px]">Tổng Quan</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150" data-path="du-doan-don-le" href="single.html"><span class="material-symbols-outlined text-[20px] text-outline">psychology</span><span class="font-body-md text-[14px]">Dự Đoán Đơn Lẻ</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150" data-path="du-doan-hang-loat" href="batch.html"><span class="material-symbols-outlined text-[20px] text-outline">cloud_upload</span><span class="font-body-md text-[14px]">Dự Đoán Hàng Loạt</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150" data-path="quan-ly-khach-hang" href="customers.html"><span class="material-symbols-outlined text-[20px] text-outline">group</span><span class="font-body-md text-[14px]">Quản Lý Khách Hàng</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg bg-surface-container text-primary font-semibold border-l-2 border-secondary shadow-sm transition-all duration-150" data-path="danh-gia-va-huan-luyen-model-ml" href="mlops.html"><span class="material-symbols-outlined text-[20px] text-secondary">memory</span><span class="font-body-md text-[14px] text-primary">Đánh Giá &amp; Model ML</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150" data-path="chien-luoc-giu-chan" href="strategies.html"><span class="material-symbols-outlined text-[20px] text-outline">shield_with_heart</span><span class="font-body-md text-[14px]">Chiến Lược Giữ Chân</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all duration-150" data-path="cai-dat-he-thong" href="settings.html"><span class="material-symbols-outlined text-[20px] text-outline">settings</span><span class="font-body-md text-[14px]">Cài Đặt Hệ Thống</span></a></nav></div><div class="flex flex-col gap-space-sm p-space-md border-t border-outline-variant/40 bg-surface-bright"><div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-body-sm text-body-sm font-medium text-on-surface">XGBoost v2.4 Live</span></div><span class="font-label-sm text-label-sm text-secondary font-semibold">42ms</span></div><div class="flex items-center justify-between pt-1"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-serif text-sm font-bold">A</div><div class="flex flex-col"><span class="font-body-sm font-semibold text-on-surface truncate max-w-[120px]">Alex Đặng</span><span class="font-label-sm text-label-sm text-outline truncate max-w-[120px]">CRO / Admin</span></div></div><button class="text-outline hover:text-primary transition-colors p-1" type="button"><span class="material-symbols-outlined text-[18px]">logout</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/50 z-40 flex items-center justify-between px-space-lg shadow-sm"><div class="flex items-center gap-space-md w-full max-w-2xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full h-10 pl-9 pr-14 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary text-body-sm font-body-sm transition-all" placeholder="Tìm kiếm khách hàng theo mã ID, tên công ty, số hợp đồng..." type="text"/><kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant/60 text-outline text-[10px] font-mono leading-none">⌘K</kbd></div><div class="flex items-center gap-space-xs shrink-0 px-space-sm py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-secondary">domain</span><span class="font-body-sm text-body-sm font-medium text-on-surface">Viễn thông &amp; Số</span><span class="material-symbols-outlined text-[16px] text-outline">expand_more</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface hover:bg-surface-container hover:text-primary text-body-sm font-medium transition-colors" type="button"><span class="material-symbols-outlined text-[16px] text-secondary">file_download</span>Export Báo cáo</button><button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-body-sm font-semibold text-body-sm transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[16px]">add</span>+ Dự đoán mới</button></div><div class="h-5 w-px bg-outline-variant/50"></div><div class="relative"><button class="relative p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-error text-on-error text-[10px] font-bold px-1">12</span></button></div><div class="flex items-center gap-space-sm pl-space-xs border-l border-outline-variant/50"><div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-serif text-sm font-semibold">A</div><span class="material-symbols-outlined text-outline text-[18px]">keyboard_arrow_down</span></div></div></header><main class="w-full pt-16 bg-background min-h-screen px-space-lg py-space-md"><div class="flex flex-col w-full gap-space-lg pb-12">
+<!-- SECTION: Telemetry Header & Model Status Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-secondary font-label-sm uppercase tracking-wider mb-1 font-semibold">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span>MLOps • Telemetry Engine v2.4</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-serif">
+        Đánh Giá Hiệu Năng &amp; Quản Lý Huấn Luyện Mô Hình ML (MLOps)
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5 max-w-3xl">
+        Giám sát các chỉ số kỹ thuật của thuật toán học máy, ma trận nhầm lẫn và quản trị phiên bản mô hình trong môi trường Production.
+      </p>
+</div>
+<!-- Quick Ops Actions -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="group flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-body-md font-semibold transition-all duration-200 shadow-sm" id="btn-retrain" type="button">
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-180 transition-transform duration-500">autorenew</span>
+<span>Huấn luyện lại (Retrain)</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/70 text-primary hover:bg-surface-container-low font-body-md font-medium transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">dataset</span>
+<span>Model Registry</span>
+</button>
+<div class="relative inline-block text-left">
+<button class="flex items-center gap-1.5 px-space-sm py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/70 text-on-surface-variant hover:text-primary hover:bg-surface-container-low font-body-sm font-medium transition-colors shadow-sm" id="download-dropdown" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">download</span>
+<span>Trích xuất Weights</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- SECTION: Active Model Banner (Classic Emerald Bordered Card) -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-space-lg shadow-sm">
+<div class="absolute right-0 top-0 w-96 h-full bg-gradient-to-l from-surface-container-low/80 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-md">
+<div class="relative w-14 h-14 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[32px] text-secondary">neurology</span>
+<span class="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant/50">
+<span class="h-2.5 w-2.5 rounded-full bg-secondary"></span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary font-serif">Stacking Ensemble Classifier</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/10 border border-secondary/20 text-secondary font-label-sm text-[11px] font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Live Production
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/50 text-primary font-mono text-[11px] font-medium">v2.4.1</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">hub</span>
+              XGBoost v1.7.5 + LightGBM v4.0 + CatBoost
+            </span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">storage</span>
+              185,420 mẫu dữ liệu viễn thông (Telco)
+            </span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">event</span>
+              Huấn luyện: 18/10/2024 - 04:12:08 UTC
+            </span>
+</div>
+</div>
+</div>
+<!-- Quick Pipeline Telemetry Tags -->
+<div class="flex flex-wrap items-center gap-space-sm bg-surface-container-low border border-outline-variant/60 p-space-sm rounded-lg self-start xl:self-auto shadow-sm">
+<div class="flex flex-col px-3 py-1">
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider font-semibold">Inference Latency</span>
+<span class="font-headline-sm text-[1.1rem] text-primary font-serif">42.4ms <span class="text-[11px] text-secondary font-mono font-normal">p95</span></span>
+</div>
+<div class="w-px h-8 bg-outline-variant/60"></div>
+<div class="flex flex-col px-3 py-1">
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider font-semibold">Data Drift PSI</span>
+<span class="font-headline-sm text-[1.1rem] text-secondary font-serif font-bold">0.038 <span class="text-[11px] text-on-surface-variant font-sans font-normal">Ổn định</span></span>
+</div>
+<div class="w-px h-8 bg-outline-variant/60"></div>
+<div class="flex flex-col px-3 py-1">
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider font-semibold">Định dạng</span>
+<span class="font-headline-sm text-[1.1rem] text-primary font-mono text-[13px] font-semibold">ONNX + TensorRT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION: ML Performance Metric Cards (6 KPI Grid) -->
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-space-md">
+<!-- Metric 1: ROC-AUC -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-space-md transition-all duration-300 hover:shadow-md hover:border-secondary/60">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant">ROC-AUC</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">ssid_chart</span>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-[2rem] text-primary font-serif font-bold leading-none">0.946</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-body-sm font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+0.012 vs v2.3</span>
+</div>
+<span class="inline-block mt-1 font-body-sm text-[11px] text-outline">Phân tách xuất sắc</span>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary"></div>
+</div>
+<!-- Metric 2: Accuracy -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-space-md transition-all duration-300 hover:shadow-md hover:border-secondary/60">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant">Accuracy</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-[2rem] text-primary font-serif font-bold leading-none">91.8</span>
+<span class="font-headline-sm text-headline-sm text-outline font-serif">%</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-body-sm font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+0.8%</span>
+</div>
+<span class="inline-block mt-1 font-body-sm text-[11px] text-outline">Độ chính xác tổng thể</span>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary/20"></div>
+</div>
+<!-- Metric 3: Recall (Primary Optimization) -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border-2 border-secondary/50 p-space-md shadow-sm transition-all duration-300 hover:shadow-md">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-[11px] uppercase tracking-wider font-bold text-secondary">Recall (Độ nhạy)</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">radar</span>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-[2rem] text-primary font-serif font-bold leading-none">89.4</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-serif">%</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-body-sm font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Tối ưu ngừa False Neg</span>
+</div>
+<span class="inline-block mt-1 font-body-sm text-[11px] text-secondary font-medium">Bắt đúng nguy cơ rời bỏ</span>
+<div class="absolute bottom-0 left-0 right-0 h-1.5 bg-secondary"></div>
+</div>
+<!-- Metric 4: Precision -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-space-md transition-all duration-300 hover:shadow-md hover:border-secondary/60">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant">Precision</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">center_focus_strong</span>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-[2rem] text-primary font-serif font-bold leading-none">87.2</span>
+<span class="font-headline-sm text-headline-sm text-outline font-serif">%</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-body-sm font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Kiểm soát chi phí CSKH</span>
+</div>
+<span class="inline-block mt-1 font-body-sm text-[11px] text-outline">Độ tin cậy cảnh báo</span>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary/20"></div>
+</div>
+<!-- Metric 5: F1-Score -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-space-md transition-all duration-300 hover:shadow-md hover:border-secondary/60">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant">F1-Score</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">balance</span>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-[2rem] text-primary font-serif font-bold leading-none">0.905</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-body-sm font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+<span>Hài hòa tối đa</span>
+</div>
+<span class="inline-block mt-1 font-body-sm text-[11px] text-outline">Cân bằng P &amp; R</span>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary/60"></div>
+</div>
+<!-- Metric 6: Log-Loss -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-space-md transition-all duration-300 hover:shadow-md hover:border-secondary/60">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant">Log-Loss</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">trending_down</span>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-[2rem] text-primary font-serif font-bold leading-none">0.182</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-body-sm font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+<span>-0.031 (Cực tiểu)</span>
+</div>
+<span class="inline-block mt-1 font-body-sm text-[11px] text-outline">Xác suất phân loại chuẩn</span>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary/20"></div>
+</div>
+</div>
+<!-- SECTION: Two Columns Deep Visualization (Confusion Matrix & ROC/SHAP) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- COL 1: Confusion Matrix & Decision Threshold (6 Cols) -->
+<div class="lg:col-span-6 flex flex-col gap-space-md bg-surface-container-lowest border border-outline-variant/60 p-space-lg rounded-xl shadow-sm">
+<div class="flex items-start justify-between pb-1 border-b border-outline-variant/30">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">grid_view</span>
+<h2 class="font-headline-md text-headline-md text-primary font-serif">Ma Trận Nhầm Lẫn (Confusion Matrix)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Đánh giá trên tập kiểm thử độc lập (Holdout Test: N = 14,496 hợp đồng)
+          </p>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant/60 text-secondary font-mono text-[11px] font-semibold">Threshold = 0.65</span>
+</div>
+<!-- 2x2 Matrix Component -->
+<div class="relative flex flex-col gap-2 mt-2">
+<!-- Matrix Column Headers -->
+<div class="grid grid-cols-12 text-center font-label-sm text-[11px] uppercase tracking-wider text-outline font-semibold">
+<div class="col-span-3"></div>
+<div class="col-span-4 bg-surface-container-low py-1.5 rounded-t border-t border-x border-outline-variant/50 text-primary">Dự đoán: RỜI BỎ (1)</div>
+<div class="col-span-1"></div>
+<div class="col-span-4 bg-surface-container-low py-1.5 rounded-t border-t border-x border-outline-variant/50 text-on-surface-variant">Dự đoán: Ở LẠI (0)</div>
+</div>
+<!-- Row 1: Actual Churn (1) -->
+<div class="grid grid-cols-12 gap-2 items-stretch">
+<div class="col-span-3 flex flex-col justify-center px-2 py-3 bg-surface-container-low border border-outline-variant/50 rounded font-label-sm text-[11px] text-primary text-right leading-tight font-semibold">
+<span>Thực tế:</span>
+<span class="font-bold text-secondary">RỜI BỎ (1)</span>
+</div>
+<!-- True Positive (TP) -->
+<div class="col-span-4 p-space-md rounded-lg bg-emerald-50/70 border border-emerald-300/80 border-l-4 border-l-secondary flex flex-col justify-between shadow-xs">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-label-sm text-[11px] font-bold uppercase tracking-wider">True Positive (TP)</span>
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+<div class="my-2">
+<div class="font-headline-lg text-[1.85rem] text-primary font-serif font-bold tracking-tight">1,248</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant leading-snug">Khách hàng kịp thời giữ chân</div>
+</div>
+<div class="w-full bg-emerald-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 89.4%"></div>
+</div>
+</div>
+<div class="col-span-1 flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+</div>
+<!-- False Negative (FN - Critical) -->
+<div class="col-span-4 p-space-md rounded-lg bg-red-50/70 border border-red-200 border-l-4 border-l-red-600 flex flex-col justify-between shadow-xs">
+<div class="flex items-center justify-between text-red-700">
+<span class="font-label-sm text-[11px] font-bold uppercase tracking-wider">False Neg (FN)</span>
+<span class="material-symbols-outlined text-[16px]">warning</span>
+</div>
+<div class="my-2">
+<div class="font-headline-lg text-[1.85rem] text-red-800 font-serif font-bold tracking-tight">148</div>
+<div class="font-body-sm text-[12px] text-red-700 leading-snug">Bỏ sót rời mạng (Rủi ro cao)</div>
+</div>
+<div class="w-full bg-red-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-red-600 h-1.5 rounded-full" style="width: 10.6%"></div>
+</div>
+</div>
+</div>
+<!-- Row 2: Actual Stay (0) -->
+<div class="grid grid-cols-12 gap-2 items-stretch">
+<div class="col-span-3 flex flex-col justify-center px-2 py-3 bg-surface-container-low border border-outline-variant/50 rounded font-label-sm text-[11px] text-outline text-right leading-tight font-semibold">
+<span>Thực tế:</span>
+<span class="font-bold text-on-surface">Ở LẠI (0)</span>
+</div>
+<!-- False Positive (FP) -->
+<div class="col-span-4 p-space-md rounded-lg bg-amber-50/60 border border-amber-200 border-l-4 border-l-amber-500 flex flex-col justify-between shadow-xs">
+<div class="flex items-center justify-between text-amber-800">
+<span class="font-label-sm text-[11px] font-bold uppercase tracking-wider">False Pos (FP)</span>
+<span class="material-symbols-outlined text-[16px]">info</span>
+</div>
+<div class="my-2">
+<div class="font-headline-lg text-[1.85rem] text-amber-900 font-serif font-bold tracking-tight">210</div>
+<div class="font-body-sm text-[12px] text-outline leading-snug">Báo nhầm • Chi phí ưu đãi dư</div>
+</div>
+<div class="w-full bg-amber-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 1.6%"></div>
+</div>
+</div>
+<div class="col-span-1 flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+</div>
+<!-- True Negative (TN) -->
+<div class="col-span-4 p-space-md rounded-lg bg-surface-container-low border border-outline-variant/60 border-l-4 border-l-outline flex flex-col justify-between shadow-xs">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-[11px] font-bold uppercase tracking-wider">True Neg (TN)</span>
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+</div>
+<div class="my-2">
+<div class="font-headline-lg text-[1.85rem] text-primary font-serif font-bold tracking-tight">12,890</div>
+<div class="font-body-sm text-[12px] text-outline leading-snug">Nhận định đúng ở lại an toàn</div>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary/70 h-1.5 rounded-full" style="width: 98.4%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Decision Threshold Controller -->
+<div class="mt-4 p-space-md rounded-lg bg-surface-container-low border border-outline-variant/60 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+<span class="font-body-md font-semibold text-primary">Ngưỡng Phân Loại Quyết Định (Decision Threshold)</span>
+</div>
+<span class="font-mono font-headline-sm text-[1.1rem] text-secondary font-bold" id="threshold-val">0.65</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-secondary" id="threshold-slider" max="0.90" min="0.10" step="0.01" type="range" value="0.65"/>
+<div class="flex items-center justify-between font-label-sm text-[11px] text-outline font-medium">
+<span>0.10 (Ưu tiên bắt sạch Churn)</span>
+<span class="text-secondary font-semibold">0.65 (Điểm cân bằng MRR tối ưu)</span>
+<span>0.90 (Ưu tiên tiết kiệm khuyến mãi)</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/50 text-body-sm text-[12px] text-on-surface-variant flex items-start gap-2 shadow-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">lightbulb</span>
+<span>
+<strong>Phân tích tài chính MRR:</strong> Tại ngưỡng <strong>0.65</strong>, chi phí can thiệp cho 210 khách False Positive tiết kiệm hơn <strong>78.4%</strong> so với thiệt hại mất doanh thu trọn đời (LTV) nếu để 148 khách False Negative rời dịch vụ.
+          </span>
+</div>
+</div>
+</div>
+<!-- COL 2: ROC Curve & SHAP Feature Importance (6 Cols) -->
+<div class="lg:col-span-6 flex flex-col gap-space-md bg-surface-container-lowest border border-outline-variant/60 p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/30">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">insights</span>
+<h2 class="font-headline-md text-headline-md text-primary font-serif">Đường Cong ROC &amp; Tầm Quan Trọng SHAP</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Đánh giá năng lực phân loại xác suất và các nhân tố cốt lõi dẫn đến churn
+          </p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low border border-outline-variant/50 p-1 rounded-lg">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-body-sm text-[12px] font-medium shadow-xs" type="button">ROC • 0.946</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-primary font-body-sm text-[12px]" type="button">PR-Curve</button>
+</div>
+</div>
+<!-- Inline SVG ROC Curve Chart -->
+<div class="relative w-full h-44 bg-surface-container-low border border-outline-variant/50 rounded-lg p-3 flex flex-col justify-between overflow-hidden shadow-xs">
+<div class="flex justify-between items-center text-[11px] font-mono text-outline border-b border-outline-variant/40 pb-1">
+<span>True Positive Rate (Sensitivity)</span>
+<span class="text-secondary font-semibold">AUC = 0.9462 (95% CI: 0.941 - 0.952)</span>
+</div>
+<svg class="w-full h-28 overflow-visible" preserveaspectratio="none" viewbox="0 0 460 110">
+<defs>
+<lineargradient id="rocGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006d44" stop-opacity="0.22"></stop>
+<stop offset="100%" stop-color="#006d44" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#dee4df" stroke-dasharray="3 3" stroke-width="0.8" x1="0" x2="460" y1="27" y2="27"></line>
+<line stroke="#dee4df" stroke-dasharray="3 3" stroke-width="0.8" x1="0" x2="460" y1="55" y2="55"></line>
+<line stroke="#dee4df" stroke-dasharray="3 3" stroke-width="0.8" x1="0" x2="460" y1="82" y2="82"></line>
+<line stroke="#dee4df" stroke-dasharray="3 3" stroke-width="0.8" x1="115" x2="115" y1="0" y2="110"></line>
+<line stroke="#dee4df" stroke-dasharray="3 3" stroke-width="0.8" x1="230" x2="230" y1="0" y2="110"></line>
+<line stroke="#dee4df" stroke-dasharray="3 3" stroke-width="0.8" x1="345" x2="345" y1="0" y2="110"></line>
+<!-- Random Guess Diagonal Line (0.5 AUC) -->
+<line stroke="#c1c8c2" stroke-dasharray="4 4" stroke-width="1.2" x1="0" x2="460" y1="110" y2="0"></line>
+<!-- ROC Curve Area Fill -->
+<path d="M 0,110 L 15,30 Q 35,10 70,8 T 160,5 T 300,3 L 460,0 L 460,110 Z" fill="url(#rocGradient)"></path>
+<!-- Smooth Stacking Ensemble ROC Curve -->
+<path d="M 0,110 L 15,30 Q 35,10 70,8 T 160,5 T 300,3 L 460,0" fill="none" stroke="#006d44" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Operating Point Marker (Threshold 0.65) -->
+<circle cx="70" cy="8" fill="#032517" r="4.5" stroke="#ffffff" stroke-width="2"></circle>
+<text fill="#006d44" font-family="Hanken Grotesk" font-size="10" font-weight="600" x="80" y="16">Thresh 0.65 (TPR: 89.4%, FPR: 1.6%)</text>
+</svg>
+<div class="flex justify-between items-center text-[10px] font-mono text-outline">
+<span>0.0 (FPR - False Positive Rate)</span>
+<span>0.5</span>
+<span>1.0</span>
+</div>
+</div>
+<!-- SHAP Feature Importance Table (Top 7 Features) -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-outline font-semibold">Top 7 Thuộc Tính Chi Phối Quyết Định (SHAP Values)</span>
+<span class="font-label-sm text-[11px] text-secondary font-mono font-semibold">% Đóng góp</span>
+</div>
+<div class="flex flex-col gap-2 font-body-sm text-body-sm">
+<!-- Item 1 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                1. Contract_Month-to-month (Hợp đồng từng tháng)
+              </span>
+<span class="font-mono text-secondary font-semibold">28.4%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full" style="width: 28.4%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                2. OnlineSecurity_No (Không có bảo mật trực tuyến)
+              </span>
+<span class="font-mono text-secondary font-semibold">22.1%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-secondary/80 h-2 rounded-full" style="width: 22.1%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint"></span>
+                3. TechSupport_No (Không dùng dịch vụ hỗ trợ kỹ thuật)
+              </span>
+<span class="font-mono text-primary font-semibold">18.5%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-surface-tint h-2 rounded-full" style="width: 18.5%"></div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                4. MonthlyCharges (Cước phí phát sinh hàng tháng)
+              </span>
+<span class="font-mono text-outline font-semibold">15.2%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-outline h-2 rounded-full" style="width: 15.2%"></div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                5. Tenure_Months (Thời gian gắn bó khách hàng)
+              </span>
+<span class="font-mono text-outline font-semibold">12.8%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-outline-variant h-2 rounded-full" style="width: 12.8%"></div>
+</div>
+</div>
+<!-- Item 6 & 7 in 2 Cols for layout rhythm -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="p-2 rounded bg-surface-container-low border border-outline-variant/50 flex flex-col gap-1">
+<span class="text-[12px] text-outline truncate font-medium">6. ElectronicCheck</span>
+<div class="flex justify-between items-center">
+<span class="text-secondary font-mono text-[12px] font-bold">9.6%</span>
+<span class="text-[10px] text-outline">Thanh toán</span>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-container-low border border-outline-variant/50 flex flex-col gap-1">
+<span class="text-[12px] text-outline truncate font-medium">7. FiberOptic</span>
+<div class="flex justify-between items-center">
+<span class="text-secondary font-mono text-[12px] font-bold">7.4%</span>
+<span class="text-[10px] text-outline">Gói cước cáp</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION: Model Training History & Drift Monitoring Table -->
+<div class="flex flex-col gap-space-md bg-surface-container-lowest border border-outline-variant/60 p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-1 border-b border-outline-variant/30">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">history_edu</span>
+<h2 class="font-headline-md text-headline-md text-primary font-serif">Lịch Sử Huấn Luyện &amp; Quản Trị Phiên Bản (Model Registry)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          Giám sát độ lệch dữ liệu (Data Drift), hiệu năng qua từng đợt retraining và khả năng Rollback tức thì
+        </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/60 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">filter_list</span>
+<span class="font-medium">Lọc: Mọi thuật toán</span>
+</div>
+<span class="font-mono text-body-sm text-outline">Tổng: 4 phiên bản</span>
+</div>
+</div>
+<!-- Telemetry Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-[11px] uppercase tracking-wider border-b border-outline-variant/50">
+<th class="py-3 px-4 rounded-l-lg font-semibold">Model ID • Phiên bản</th>
+<th class="py-3 px-4 font-semibold">Thuật toán</th>
+<th class="py-3 px-4 font-semibold">Tập Huấn Luyện (Samples)</th>
+<th class="py-3 px-4 font-semibold">Thời gian chạy</th>
+<th class="py-3 px-4 font-semibold">ROC-AUC</th>
+<th class="py-3 px-4 font-semibold">Recall</th>
+<th class="py-3 px-4 font-semibold">Trạng thái</th>
+<th class="py-3 px-4 rounded-r-lg text-right font-semibold">Thao tác Quản trị</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40">
+<!-- Row 1: Active Production -->
+<tr class="hover:bg-surface-container-low/80 transition-colors bg-emerald-50/30">
+<td class="py-3.5 px-4 font-mono font-medium text-primary">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-bold">churn-stk-v2.4.1</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-primary font-semibold">Stacking Ensemble</span>
+<span class="text-outline text-[11px] block">XGB + LGBM + CatB</span>
+</td>
+<td class="py-3.5 px-4 font-mono text-on-surface-variant">185,420 dòng (Telco-80/20)</td>
+<td class="py-3.5 px-4 text-outline">18/10/2024 • 42m 18s</td>
+<td class="py-3.5 px-4 font-mono font-bold text-primary">0.946</td>
+<td class="py-3.5 px-4 font-mono font-bold text-secondary">89.4%</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary font-label-sm text-[11px] font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Live Production
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded hover:bg-surface-container text-secondary transition-colors" title="Xem tham số Hyperparameters" type="button">
+<span class="material-symbols-outlined text-[18px]">settings_input_component</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-outline hover:text-primary transition-colors" title="Tải trọng số .onnx" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Candidate / Staging -->
+<tr class="hover:bg-surface-container-low/80 transition-colors">
+<td class="py-3.5 px-4 font-mono font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span>churn-cat-v2.4.0-rc</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface font-semibold">CatBoost Classifier</span>
+<span class="text-outline text-[11px] block">GPU Optuna Tuned</span>
+</td>
+<td class="py-3.5 px-4 font-mono text-on-surface-variant">185,420 dòng (Telco-80/20)</td>
+<td class="py-3.5 px-4 text-outline">16/10/2024 • 18m 05s</td>
+<td class="py-3.5 px-4 font-mono text-on-surface">0.938</td>
+<td class="py-3.5 px-4 font-mono text-on-surface">88.1%</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-label-sm text-[11px] font-semibold">
+                Staging Ready
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant/60 hover:bg-surface-container-high text-primary font-body-sm text-[12px] font-medium transition-colors" type="button">
+                  Deploy
+                </button>
+<button class="p-1.5 rounded hover:bg-surface-container text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Archived v2.3.0 -->
+<tr class="hover:bg-surface-container-low/80 transition-colors">
+<td class="py-3.5 px-4 font-mono text-outline">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span>churn-xgb-v2.3.0</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface-variant font-medium">XGBoost Classifier</span>
+<span class="text-outline text-[11px] block">Baseline Tree</span>
+</td>
+<td class="py-3.5 px-4 font-mono text-outline">162,000 dòng</td>
+<td class="py-3.5 px-4 text-outline">28/09/2024 • 24m 50s</td>
+<td class="py-3.5 px-4 font-mono text-outline">0.934</td>
+<td class="py-3.5 px-4 font-mono text-outline">87.0%</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container border border-outline-variant/40 text-outline font-label-sm text-[11px]">
+                Archived
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/60 hover:bg-surface-container text-amber-800 font-body-sm text-[12px] font-medium transition-colors shadow-xs" title="Kích hoạt lại mô hình này" type="button">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>Rollback</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Archived v2.2.1 -->
+<tr class="hover:bg-surface-container-low/80 transition-colors">
+<td class="py-3.5 px-4 font-mono text-outline">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span>churn-lgbm-v2.2.1</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface-variant font-medium">LightGBM Default</span>
+<span class="text-outline text-[11px] block">Gradient Boosting</span>
+</td>
+<td class="py-3.5 px-4 font-mono text-outline">140,500 dòng</td>
+<td class="py-3.5 px-4 text-outline">10/09/2024 • 11m 12s</td>
+<td class="py-3.5 px-4 font-mono text-outline">0.921</td>
+<td class="py-3.5 px-4 font-mono text-outline">85.4%</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container border border-outline-variant/40 text-outline font-label-sm text-[11px]">
+                Archived
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/60 hover:bg-surface-container text-outline hover:text-primary font-body-sm text-[12px] font-medium transition-colors shadow-xs" type="button">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>Rollback</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination / Telemetry Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs text-outline font-body-sm text-[12px]">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">Tự động kích hoạt Retrain khi PSI &gt; 0.15 hoặc Recall giảm dưới 85.0%</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1 rounded bg-surface-container-low border border-outline-variant/60 text-outline cursor-not-allowed transition-colors" disabled="" type="button">Trước</button>
+<span class="px-2 font-mono text-primary font-medium">1 / 1</span>
+<button class="px-3 py-1 rounded bg-surface-container-low border border-outline-variant/60 text-outline cursor-not-allowed transition-colors" disabled="" type="button">Sau</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Dynamic Slider Logic Micro-interaction -->
+<script>
+  (function() {
+    const slider = document.getElementById('threshold-slider');
+    const valDisplay = document.getElementById('threshold-val');
+
+    if (slider && valDisplay) {
+      slider.addEventListener('input', function(e) {
+        valDisplay.textContent = parseFloat(e.target.value).toFixed(2);
+      });
+    }
+
+    const retrainBtn = document.getElementById('btn-retrain');
+    if (retrainBtn) {
+      retrainBtn.addEventListener('click', function() {
+        const originalText = retrainBtn.innerHTML;
+        retrainBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>Đang xếp lịch Train...</span>';
+        setTimeout(() => {
+          retrainBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-white">check</span><span>Đã gửi lệnh MLOps Pipeline</span>';
+          setTimeout(() => {
+            retrainBtn.innerHTML = originalText;
+          }, 3000);
+        }, 1200);
+      });
+    }
+  })();
+</script></main></div><script src="app.js"></script><script src="extra.js"></script></body></html>
